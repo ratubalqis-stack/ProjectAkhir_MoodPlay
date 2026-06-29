@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "395225333549",
+    "project_id": "project-akhir-promob",
+    "storage_bucket": "project-akhir-promob.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:395225333549:android:330a4b6fc8565985719da4",
+        "android_client_info": {
+          "package_name": "com.android.application"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBGT9UOl3A2_C6kphIRLc0UQ949wicbTLs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

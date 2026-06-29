@@ -1,0 +1,61 @@
+name: mood_play
+description: "A complex mental health and mindfulness application."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+  google_fonts: ^6.2.1
+  audioplayers: ^6.7.1
+  firebase_core: ^4.11.0
+  firebase_auth: ^6.5.3
+  cloud_firestore: ^6.6.0
+  http: ^1.6.0
+  lottie: ^3.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/cloud_headphone.png
+    - assets/cloud_smile.png
+    - assets/robot_icon.png
+    - assets/book_icon.png
+    - assets/leaf_icon.png
+    - assets/happy_cat.png
+    - assets/meditation_icon.png
+    - assets/music_icon.png
+    - assets/rain_icon.png
+    - assets/breathing_icon.png
+    - assets/morning.png
+    - assets/rain_sound.png
+    - assets/gentle_storm.mp3
+    - assets/notif_cat.png
+    - assets/notif_cloud.png
+    - assets/notif_headphone.png
+    - assets/cloud_angry.png
+    - assets/cloud_sad.png
+    - assets/cloud_neutral.png
+    - assets/cloud_tired.png
+    - assets/pet_idle.gif
+    - assets/pet_eating.gif
+    - assets/pet_playing.gif
+    - assets/morning.mp3
+    - assets/ocean.mp3
+    - assets/forest_rain.mp3
+    - assets/gentle_storm (2).mp3
+    - assets/tent_rain.mp3
+    - assets/meditation_featured.png
+    - assets/heavy_rain.mp3
+    - assets/ocean.png
+    - assets/rain.mp3
+    - assets/lottie/

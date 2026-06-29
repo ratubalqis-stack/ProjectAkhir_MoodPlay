@@ -1,0 +1,56 @@
+# ==============================================================================
+# FLUTTER & DART STANDARD GITIGNORE
+# ==============================================================================
+
+# Miscellaneous / OS Files
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related (Android Studio)
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# VS Code related (Boleh di-uncomment jika ingin mengabaikan settingan lokal VS Code)
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Web related
+.web_plugins/
+
+# Symbolication & Obfuscation related
+app.*.symbols
+app.*.map.json
+
+# ==============================================================================
+# ANDROID BUILD ARTIFACTS (BAGIAN AMAN DARI FILE BESAR)
+# ==============================================================================
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Memblokir seluruh folder build Android (Mencegah error file APK & kernel_blob.bin)
+android/app/build/
+/android/app/build/
