@@ -38,7 +38,6 @@ flutter:
     - assets/breathing_icon.png
     - assets/morning.png
     - assets/rain_sound.png
-    - assets/gentle_storm.mp3
     - assets/notif_cat.png
     - assets/notif_cloud.png
     - assets/notif_headphone.png
@@ -58,4 +57,5 @@ flutter:
     - assets/heavy_rain.mp3
     - assets/ocean.png
     - assets/rain.mp3
+    - assets/bell.mp3
     - assets/lottie/

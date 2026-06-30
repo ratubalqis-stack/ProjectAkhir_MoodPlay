@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'login_screen.dart';
+import 'dashboard_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -13,12 +15,26 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    // Berpindah secara otomatis ke LoginScreen setelah 3.5 detik
+
     Timer(const Duration(milliseconds: 3500), () {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => const LoginScreen()),
-      );
+      if (mounted) {
+        // Cek status user saat ini secara langsung (bukan stream)
+        User? currentUser = FirebaseAuth.instance.currentUser;
+
+        if (currentUser != null) {
+          // Jika user/guest sudah masuk sebelumnya, langsung ke Dashboard
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => const DashboardScreen()),
+          );
+        } else {
+          // Jika kosong, ke Login Screen
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => const LoginScreen()),
+          );
+        }
+      }
     });
   }
 
@@ -30,7 +46,6 @@ class _SplashScreenState extends State<SplashScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Spacer(),
-            // Ilustrasi awan memakai headphone
             Image.asset(
               'assets/cloud_headphone.png',
               height: 200,
@@ -38,8 +53,6 @@ class _SplashScreenState extends State<SplashScreen> {
                   const Icon(Icons.cloud, size: 150, color: Color(0xFF8B5CF6)),
             ),
             const SizedBox(height: 40),
-
-            // Susunan teks logo MOODPLAY
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -52,7 +65,6 @@ class _SplashScreenState extends State<SplashScreen> {
                     letterSpacing: 1.5,
                   ),
                 ),
-                // Efek border gelap pada tulisan PLAY berwarna kuning
                 Stack(
                   children: [
                     Text(
@@ -90,8 +102,6 @@ class _SplashScreenState extends State<SplashScreen> {
               ),
             ),
             const Spacer(),
-
-            // Indikator loading linier di bagian bawah
             Padding(
               padding:
                   const EdgeInsets.symmetric(horizontal: 100.0, vertical: 50.0),

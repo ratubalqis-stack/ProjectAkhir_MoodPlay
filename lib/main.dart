@@ -40,14 +40,15 @@ class MoodPlayApp extends StatelessWidget {
           primary: const Color(0xFF8B5CF6),
         ),
       ),
-      // Set SplashScreen sebagai gerbang utama pertama kali aplikasi dibuka
+      // REVISI TOTAL: Kembalikan pintu masuk utama murni ke SplashScreen.
+      // Ini mencegah splash screen muncul kembali secara tidak sengaja saat user berhasil login.
       home: const SplashScreen(),
     );
   }
 }
 
-/// Wrapper Komponen untuk memisahkan logika pengecekan session auth dari root app.
-/// Panggil widget [AuthWrapper] ini di dalam SplashScreen kamu setelah durasi delay / animasi selesai.
+/// Wrapper Komponen untuk mengecek status auth secara real-time.
+/// Widget ini dipanggil bersih hanya saat transisi dari SplashScreen pertama atau sistem otentikasi.
 class AuthWrapper extends StatelessWidget {
   const AuthWrapper({super.key});
 
@@ -67,12 +68,12 @@ class AuthWrapper extends StatelessWidget {
           );
         }
 
-        // Jika user terdeteksi sudah login sebelumnya, langsung lempar ke Dashboard
+        // Jika user terdeteksi aktif (User Biasa / Guest), langsung arahkan ke Dashboard
         if (snapshot.hasData) {
           return const DashboardScreen();
         }
 
-        // Jika user belum login atau sesi habis, arahkan ke LoginScreen
+        // Jika user keluar akun atau sesi kosong, arahkan ke LoginScreen
         return const LoginScreen();
       },
     );

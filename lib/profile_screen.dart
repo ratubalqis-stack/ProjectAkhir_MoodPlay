@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'notification_schedule_screen.dart';
 import 'services/auth_service.dart';
+import 'login_screen.dart'; // Ditambahkan agar TemporarySplash bisa berpindah ke LoginScreen
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -235,10 +236,18 @@ class ProfileScreen extends StatelessWidget {
                         ),
                         TextButton(
                           onPressed: () async {
+                            // Tutup dialog terlebih dahulu
                             Navigator.pop(dialogContext);
-                            await AuthService().signOut();
-                            // Catatan: StreamBuilder di main.dart akan mendeteksi session hilang
-                            // dan otomatis me-redirect aplikasi kembali ke halaman LoginScreen secara instan!
+
+                            // Buka halaman transisi splash buatan agar tidak berkedip/tertumpuk
+                            if (context.mounted) {
+                              Navigator.of(context).pushAndRemoveUntil(
+                                MaterialPageRoute(
+                                  builder: (context) => const TemporarySplash(),
+                                ),
+                                (route) => false,
+                              );
+                            }
                           },
                           child: const Text('Keluar',
                               style: TextStyle(color: Colors.redAccent)),
@@ -305,6 +314,119 @@ class ProfileScreen extends StatelessWidget {
         trailing: const Icon(Icons.arrow_forward_ios_rounded,
             size: 14, color: Color(0xFF9E9EBC)),
         onTap: onTap,
+      ),
+    );
+  }
+}
+
+// Widget transisi splash buatan agar tidak bentrok dengan main screen
+class TemporarySplash extends StatefulWidget {
+  const TemporarySplash({super.key});
+
+  @override
+  State<TemporarySplash> createState() => _TemporarySplashState();
+}
+
+class _TemporarySplashState extends State<TemporarySplash> {
+  @override
+  void initState() {
+    super.initState();
+    _handleSignOut();
+  }
+
+  Future<void> _handleSignOut() async {
+    // 1. Eksekusi perintah sign out Firebase secara aman di latar belakang
+    await AuthService().signOut();
+
+    // 2. Beri jeda animasi splash screen selama 2.5 detik agar user melihat logo MoodPlay
+    await Future.delayed(const Duration(milliseconds: 2500));
+
+    // 3. Pindah langsung ke LoginScreen secara bersih tanpa tumpukan halaman ganda
+    if (mounted) {
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (context) => const LoginScreen()),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Spacer(),
+            Image.asset(
+              'assets/cloud_headphone.png',
+              height: 200,
+              errorBuilder: (context, error, stackTrace) =>
+                  const Icon(Icons.cloud, size: 150, color: Color(0xFF8B5CF6)),
+            ),
+            const SizedBox(height: 40),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Text(
+                  'MOOD',
+                  style: TextStyle(
+                    fontSize: 42,
+                    fontWeight: FontWeight.w900,
+                    color: Color(0xFF7E57C2),
+                    letterSpacing: 1.5,
+                  ),
+                ),
+                Stack(
+                  children: [
+                    Text(
+                      'PLAY',
+                      style: TextStyle(
+                        fontSize: 42,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 1.5,
+                        foreground: Paint()
+                          ..style = PaintingStyle.stroke
+                          ..strokeWidth = 3
+                          ..color = const Color(0xFF4A4A68),
+                      ),
+                    ),
+                    const Text(
+                      'PLAY',
+                      style: TextStyle(
+                        fontSize: 42,
+                        fontWeight: FontWeight.w900,
+                        color: Color(0xFFFFD54F),
+                        letterSpacing: 1.5,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            const Text(
+              'Play. Reflect. Heal.',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFF4A4A68),
+              ),
+            ),
+            const Spacer(),
+            Padding(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 100.0, vertical: 50.0),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: const LinearProgressIndicator(
+                  minHeight: 8,
+                  backgroundColor: Color(0xFFE0E0F8),
+                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF8B5CF6)),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

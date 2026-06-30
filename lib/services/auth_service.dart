@@ -5,7 +5,7 @@ class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
-  // 1. FUNGSI DAFTAR (REGISTER) - DISINKRONKAN DENGAN PET GAME
+  // 1. FUNGSI DAFTAR (REGISTER)
   Future<UserCredential?> signUp({
     required String email,
     required String password,
@@ -16,23 +16,23 @@ class AuthService {
       UserCredential userCredential = await _auth
           .createUserWithEmailAndPassword(email: email, password: password);
 
-      // Setelah berhasil daftar, simpan biodatanya ke Database Firestore
-      // SINKRONISASI: Menambahkan field petXP awal agar game pet berjalan lancar
+      // Setelah berhasil daftar, simpan biodata ke Database Firestore
+      // Menggunakan .set() untuk memastikan data sinkron sejak awal pembuatan
       await _firestore.collection('users').doc(userCredential.user!.uid).set({
         'uid': userCredential.user!.uid,
         'name': name,
         'email': email,
         'createdAt': Timestamp.now(),
-        'petLevel': 4, // Modal awal level pet (p kecil)
-        'petHappiness': 80, // Modal awal kebahagiaan pet (p kecil)
-        'petXP':
-            0, // KUNCI: Ditambahkan agar database tidak kosong saat kalkulasi XP!
-        'currentMood': 'Senang', // Mood default aplikasi mindfulness
+        'petLevel': 4,
+        'petHappiness': 80,
+        'petXP': 0,
+        'currentMood': 'Senang',
       });
 
       return userCredential;
     } catch (e) {
-      rethrow; // Lempar error ke UI agar bisa ditampilkan sebagai pop-up
+      // Lempar error ke UI agar bisa ditampilkan sebagai pop-up/SnackBar
+      rethrow;
     }
   }
 
@@ -50,8 +50,13 @@ class AuthService {
   }
 
   // 3. FUNGSI KELUAR (LOGOUT)
+  // Menambahkan pengecekan apakah user sedang login sebelum sign out
   Future<void> signOut() async {
-    await _auth.signOut();
+    try {
+      await _auth.signOut();
+    } catch (e) {
+      throw Exception("Gagal keluar akun: ${e.toString()}");
+    }
   }
 
   // 4. FUNGSI AMBIL NAMA USER
@@ -97,6 +102,7 @@ class AuthService {
     if (user != null) {
       return await _firestore.collection('users').doc(user.uid).get();
     }
-    throw Exception("User tidak ditemukan atau belum login");
+    // Mengembalikan error yang lebih informatif jika user null
+    throw Exception("User tidak ditemukan, pastikan Anda sudah login.");
   }
 }

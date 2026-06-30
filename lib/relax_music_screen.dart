@@ -47,15 +47,14 @@ class _RelaxMusicScreenState extends State<RelaxMusicScreen> {
       title: 'Rain Sound',
       durationText: '20 MIN',
       imagePath: 'assets/rain_sound.png',
-      audioPath: 'rain.mp3', // Diubah dari 'audio/rain.mp3' menjadi 'rain.mp3'
+      audioPath: 'rain.mp3',
       category: 'DEEP FOCUS',
     ),
     MusicTrack(
       title: 'Ocean Waves',
       durationText: '10 MIN',
       imagePath: 'assets/ocean.png',
-      audioPath:
-          'ocean.mp3', // Diubah dari 'audio/ocean.mp3' menjadi 'ocean.mp3'
+      audioPath: 'ocean.mp3',
       category: 'RELAXATION',
     ),
   ];

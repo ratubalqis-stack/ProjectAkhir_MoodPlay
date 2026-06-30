@@ -54,3 +54,5 @@ app.*.map.json
 # Memblokir seluruh folder build Android (Mencegah error file APK & kernel_blob.bin)
 android/app/build/
 /android/app/build/
+android/key.properties
+upload-keystore.jks
